@@ -1,0 +1,535 @@
+{
+  "dataset_version": "1.1",
+  "is_synthetic": true,
+  "reference_time": "2026-12-01T00:00:00Z",
+  "description": "Synthetic loan-risk auditing benchmark (32 cases) covering approvals, policy rejections, boundary thresholds, conflicts, missing data, unverified claims, and stale timestamps. Synthetic only; does not establish real-world credit performance.",
+  "cases": [
+    {
+      "id": "case-01-clean-approve",
+      "label": "Clean verified profile",
+      "expected_outcome": "APPROVE",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 6000,
+        "monthly_debt": 900,
+        "requested_loan": 15000,
+        "employment_months": 36,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.96, "observed_at": "2026-11-15"},
+          {"claim": "employment", "value": "active", "source": "Synthetic HR feed", "verification": "verified", "reliability": 0.92, "observed_at": "2026-11-20"}
+        ]
+      }
+    },
+    {
+      "id": "case-02-clean-approve-boundary",
+      "label": "Boundary DTI and tenure approval",
+      "expected_outcome": "APPROVE",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 2000,
+        "monthly_debt": 880,
+        "requested_loan": 5000,
+        "employment_months": 6,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.9, "observed_at": "2026-10-10"}
+        ]
+      }
+    },
+    {
+      "id": "case-03-clean-high-income",
+      "label": "High income multi-source agreement",
+      "expected_outcome": "APPROVE",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 9500,
+        "monthly_debt": 1200,
+        "requested_loan": 25000,
+        "employment_months": 60,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.98, "observed_at": "2026-11-25"},
+          {"claim": "employment", "value": "active", "source": "Employer portal", "verification": "verified", "reliability": 0.94, "observed_at": "2026-11-22"},
+          {"claim": "employment", "value": "active", "source": "Payroll bureau", "verification": "verified", "reliability": 0.91, "observed_at": "2026-11-21"}
+        ]
+      }
+    },
+    {
+      "id": "case-04-approve-fresh-80d",
+      "label": "Fresh evidence within 90-day policy",
+      "expected_outcome": "APPROVE",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 4800,
+        "monthly_debt": 600,
+        "requested_loan": 12000,
+        "employment_months": 24,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.93, "observed_at": "2026-09-15"}
+        ]
+      }
+    },
+    {
+      "id": "case-05-approve-zero-debt",
+      "label": "Zero debt verified applicant",
+      "expected_outcome": "APPROVE",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 3500,
+        "monthly_debt": 0,
+        "requested_loan": 8000,
+        "employment_months": 18,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.95, "observed_at": "2026-11-28"}
+        ]
+      }
+    },
+    {
+      "id": "case-06-approve-income-match",
+      "label": "Corroborated income and identity",
+      "expected_outcome": "APPROVE",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 5400,
+        "monthly_debt": 1100,
+        "requested_loan": 14000,
+        "employment_months": 30,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.92, "observed_at": "2026-11-10"},
+          {"claim": "income", "value": "5400", "source": "Synthetic payroll", "verification": "verified", "reliability": 0.9, "observed_at": "2026-11-12"}
+        ]
+      }
+    },
+    {
+      "id": "case-07-reject-low-income",
+      "label": "Income below policy minimum",
+      "expected_outcome": "REJECT",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 1200,
+        "monthly_debt": 200,
+        "requested_loan": 5000,
+        "employment_months": 24,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.95, "observed_at": "2026-11-20"}
+        ]
+      }
+    },
+    {
+      "id": "case-08-reject-dti-exceeded",
+      "label": "Debt-to-income exceeds limit",
+      "expected_outcome": "REJECT",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 5000,
+        "monthly_debt": 2800,
+        "requested_loan": 15000,
+        "employment_months": 36,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.92, "observed_at": "2026-11-18"}
+        ]
+      }
+    },
+    {
+      "id": "case-09-reject-poor-history",
+      "label": "Poor payment history rejection",
+      "expected_outcome": "REJECT",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 4500,
+        "monthly_debt": 500,
+        "requested_loan": 10000,
+        "employment_months": 24,
+        "payment_history": "poor",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.94, "observed_at": "2026-11-25"}
+        ]
+      }
+    },
+    {
+      "id": "case-10-reject-dti-with-conflict",
+      "label": "Policy violation overrides conflict to REJECT",
+      "expected_outcome": "REJECT",
+      "expected_has_conflict": true,
+      "input": {
+        "monthly_income": 4000,
+        "monthly_debt": 2400,
+        "requested_loan": 12000,
+        "employment_months": 18,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.9},
+          {"claim": "employment", "value": "active", "source": "HR record", "verification": "verified", "reliability": 0.85},
+          {"claim": "employment", "value": "inactive", "source": "Payroll", "verification": "verified", "reliability": 0.8}
+        ]
+      }
+    },
+    {
+      "id": "case-11-reject-income-and-poor",
+      "label": "Multiple policy breaches",
+      "expected_outcome": "REJECT",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 1500,
+        "monthly_debt": 400,
+        "requested_loan": 6000,
+        "employment_months": 12,
+        "payment_history": "poor",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.88}
+        ]
+      }
+    },
+    {
+      "id": "case-12-reject-dti-46pct",
+      "label": "Just above 45% DTI policy threshold",
+      "expected_outcome": "REJECT",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 5000,
+        "monthly_debt": 2300,
+        "requested_loan": 10000,
+        "employment_months": 24,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.93, "observed_at": "2026-11-19"}
+        ]
+      }
+    },
+    {
+      "id": "case-13-review-employment-conflict",
+      "label": "Conflicting employment status across sources",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": true,
+      "input": {
+        "monthly_income": 5200,
+        "monthly_debt": 650,
+        "requested_loan": 18000,
+        "employment_months": 30,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.92, "observed_at": "2026-11-20"},
+          {"claim": "employment", "value": "active", "source": "Employer record", "verification": "verified", "reliability": 0.88, "observed_at": "2026-11-18"},
+          {"claim": "employment", "value": "inactive", "source": "Payroll bureau", "verification": "verified", "reliability": 0.82, "observed_at": "2026-11-19"}
+        ]
+      }
+    },
+    {
+      "id": "case-14-review-income-conflict",
+      "label": "Conflicting reported income claims",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": true,
+      "input": {
+        "monthly_income": 6000,
+        "monthly_debt": 700,
+        "requested_loan": 15000,
+        "employment_months": 24,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.94, "observed_at": "2026-11-20"},
+          {"claim": "income", "value": "6000", "source": "Applicant payslip", "verification": "verified", "reliability": 0.85, "observed_at": "2026-11-15"},
+          {"claim": "income", "value": "4100", "source": "Tax transcript", "verification": "verified", "reliability": 0.95, "observed_at": "2026-11-16"}
+        ]
+      }
+    },
+    {
+      "id": "case-15-review-identity-conflict",
+      "label": "Conflicting identity verification claims",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": true,
+      "input": {
+        "monthly_income": 5500,
+        "monthly_debt": 500,
+        "requested_loan": 12000,
+        "employment_months": 40,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Document scan", "verification": "verified", "reliability": 0.78},
+          {"claim": "identity", "value": "mismatch", "source": "National ID API", "verification": "verified", "reliability": 0.96}
+        ]
+      }
+    },
+    {
+      "id": "case-16-review-missing-all",
+      "label": "Missing payment history and identity verification",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 5000,
+        "monthly_debt": 500,
+        "requested_loan": 10000,
+        "employment_months": 24,
+        "payment_history": "unknown",
+        "evidence": []
+      }
+    },
+    {
+      "id": "case-17-review-missing-identity",
+      "label": "Missing identity claim only",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 5800,
+        "monthly_debt": 600,
+        "requested_loan": 14000,
+        "employment_months": 30,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "employment", "value": "active", "source": "HR record", "verification": "verified", "reliability": 0.9, "observed_at": "2026-11-22"}
+        ]
+      }
+    },
+    {
+      "id": "case-18-review-unverified-id",
+      "label": "Unverified identity document",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 4900,
+        "monthly_debt": 600,
+        "requested_loan": 11000,
+        "employment_months": 20,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Self-uploaded PDF", "verification": "unverified", "reliability": 0.55, "observed_at": "2026-11-24"}
+        ]
+      }
+    },
+    {
+      "id": "case-19-review-stale-flag",
+      "label": "Explicitly stale employment evidence",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 5200,
+        "monthly_debt": 650,
+        "requested_loan": 12000,
+        "employment_months": 28,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.92, "observed_at": "2026-11-20"},
+          {"claim": "employment", "value": "active", "source": "Archived employer record", "verification": "stale", "reliability": 0.7, "observed_at": "2026-11-01"}
+        ]
+      }
+    },
+    {
+      "id": "case-20-review-expired-timestamp",
+      "label": "Timestamp older than 90-day freshness policy",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 5200,
+        "monthly_debt": 650,
+        "requested_loan": 12000,
+        "employment_months": 28,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.92, "observed_at": "2026-04-01"}
+        ]
+      }
+    },
+    {
+      "id": "case-21-review-short-employment",
+      "label": "Employment duration below 6-month minimum",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 4500,
+        "monthly_debt": 400,
+        "requested_loan": 9000,
+        "employment_months": 3,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.94, "observed_at": "2026-11-26"}
+        ]
+      }
+    },
+    {
+      "id": "case-22-review-mixed-history",
+      "label": "Mixed payment history triggers review",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 5600,
+        "monthly_debt": 800,
+        "requested_loan": 15000,
+        "employment_months": 36,
+        "payment_history": "mixed",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.93, "observed_at": "2026-11-21"}
+        ]
+      }
+    },
+    {
+      "id": "case-23-review-conflict-and-stale",
+      "label": "Contradictory sources with stale record",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": true,
+      "input": {
+        "monthly_income": 5000,
+        "monthly_debt": 700,
+        "requested_loan": 16000,
+        "employment_months": 24,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.9},
+          {"claim": "residency", "value": "verified", "source": "Utility bill", "verification": "stale", "reliability": 0.65, "observed_at": "2026-06-01"},
+          {"claim": "residency", "value": "unconfirmed", "source": "Postal check", "verification": "verified", "reliability": 0.85, "observed_at": "2026-11-25"}
+        ]
+      }
+    },
+    {
+      "id": "case-24-review-unverified-and-unknown",
+      "label": "Unknown history plus unverified document",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 4600,
+        "monthly_debt": 500,
+        "requested_loan": 10000,
+        "employment_months": 15,
+        "payment_history": "unknown",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Applicant upload", "verification": "unverified", "reliability": 0.6, "observed_at": "2026-11-27"}
+        ]
+      }
+    },
+    {
+      "id": "case-25-boundary-exact-dti-45pct",
+      "label": "Exact 45% DTI boundary passes limit",
+      "expected_outcome": "APPROVE",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 4000,
+        "monthly_debt": 1800,
+        "requested_loan": 10000,
+        "employment_months": 18,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.92, "observed_at": "2026-11-20"}
+        ]
+      }
+    },
+    {
+      "id": "case-26-boundary-exact-min-income",
+      "label": "Exact $1,800 minimum income boundary passes",
+      "expected_outcome": "APPROVE",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 1800,
+        "monthly_debt": 200,
+        "requested_loan": 4000,
+        "employment_months": 12,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.91, "observed_at": "2026-11-18"}
+        ]
+      }
+    },
+    {
+      "id": "case-27-boundary-fresh-90d",
+      "label": "Exactly 90 days old passes 90-day freshness limit",
+      "expected_outcome": "APPROVE",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 5000,
+        "monthly_debt": 600,
+        "requested_loan": 12000,
+        "employment_months": 24,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.94, "observed_at": "2026-09-02"}
+        ]
+      }
+    },
+    {
+      "id": "case-28-boundary-stale-91d",
+      "label": "91 days old exceeds 90-day freshness limit",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 5000,
+        "monthly_debt": 600,
+        "requested_loan": 12000,
+        "employment_months": 24,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.94, "observed_at": "2026-09-01"}
+        ]
+      }
+    },
+    {
+      "id": "case-29-edge-case-whitespace-agreement",
+      "label": "Case and whitespace differences normalize without false conflict",
+      "expected_outcome": "APPROVE",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 5200,
+        "monthly_debt": 500,
+        "requested_loan": 11000,
+        "employment_months": 20,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "Identity ", "value": "VERIFIED", "source": "Registry A", "verification": "verified", "reliability": 0.95, "observed_at": "2026-11-22"},
+          {"claim": "identity", "value": "verified ", "source": "Registry B", "verification": "verified", "reliability": 0.91, "observed_at": "2026-11-21"}
+        ]
+      }
+    },
+    {
+      "id": "case-30-edge-zero-employment",
+      "label": "Zero months employment triggers human review",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 4500,
+        "monthly_debt": 400,
+        "requested_loan": 9000,
+        "employment_months": 0,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.93, "observed_at": "2026-11-25"}
+        ]
+      }
+    },
+    {
+      "id": "case-31-edge-poor-history-overrides-missing",
+      "label": "Poor payment history rejects even with missing identity",
+      "expected_outcome": "REJECT",
+      "expected_has_conflict": false,
+      "input": {
+        "monthly_income": 4800,
+        "monthly_debt": 500,
+        "requested_loan": 10000,
+        "employment_months": 24,
+        "payment_history": "poor",
+        "evidence": []
+      }
+    },
+    {
+      "id": "case-32-edge-multi-claim-conflict",
+      "label": "Simultaneous conflicts across employment and income",
+      "expected_outcome": "REVIEW",
+      "expected_has_conflict": true,
+      "input": {
+        "monthly_income": 6000,
+        "monthly_debt": 800,
+        "requested_loan": 15000,
+        "employment_months": 36,
+        "payment_history": "good",
+        "evidence": [
+          {"claim": "identity", "value": "verified", "source": "Synthetic ID registry", "verification": "verified", "reliability": 0.95, "observed_at": "2026-11-25"},
+          {"claim": "employment", "value": "active", "source": "Employer HR", "verification": "verified", "reliability": 0.9, "observed_at": "2026-11-20"},
+          {"claim": "employment", "value": "terminated", "source": "Payroll", "verification": "verified", "reliability": 0.88, "observed_at": "2026-11-24"},
+          {"claim": "income", "value": "6000", "source": "Payslip", "verification": "verified", "reliability": 0.85, "observed_at": "2026-11-20"},
+          {"claim": "income", "value": "3900", "source": "Bank feed", "verification": "verified", "reliability": 0.93, "observed_at": "2026-11-24"}
+        ]
+      }
+    }
+  ]
+}
